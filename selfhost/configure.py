@@ -36,7 +36,9 @@ if public == admin:
     raise SystemExit("COMMA_ADMIN_URL must differ from COMMA_PUBLIC_URL.")
 
 smtp_host = os.environ.get("COMMA_SMTP_HOST", "mailpit")
-if urlsplit(public).hostname not in ("localhost", "127.0.0.1", "::1") and smtp_host == "mailpit":
+allow_local_mailpit = os.environ.get("COMMA_ALLOW_LOCAL_MAILPIT", "false") == "true"
+if (urlsplit(public).hostname not in ("localhost", "127.0.0.1", "::1")
+        and smtp_host == "mailpit" and not allow_local_mailpit):
     raise SystemExit("Configure COMMA_SMTP_HOST before public deployment. Mailpit is a local inbox.")
 
 owner_email = os.environ.get("COMMA_OWNER_EMAIL", "").strip()
