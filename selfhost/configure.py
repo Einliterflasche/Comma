@@ -67,7 +67,6 @@ config = {
                                "password": os.environ.get("COMMA_SMTP_PASSWORD", ""),
                                "tls": os.environ.get("COMMA_SMTP_TLS", "never" if smtp_host == "mailpit" else "always"),
                                "ssl": os.environ.get("COMMA_SMTP_SSL", "false") == "true"}}},
-    "clickhouse": {"url": "http://clickhouse:8123", "table": "salix_analytics.events"},
     "subscription_proxy": {"storage_key": keys["subscription"]},
     "search": {"exa_api_key": os.environ.get("COMMA_EXA_API_KEY", "")},
     "llm": {"default_template": {

@@ -112,19 +112,6 @@ services:
         condition: service_healthy
     restart: "no"
 
-  clickhouse:
-    image: clickhouse/clickhouse-server:24.8
-    environment:
-      CLICKHOUSE_SKIP_USER_SETUP: "1"
-    volumes:
-      - clickhouse:/var/lib/clickhouse
-    healthcheck:
-      test: ["CMD", "wget", "-qO-", "http://localhost:8123/ping"]
-      interval: 3s
-      timeout: 3s
-      retries: 60
-    restart: unless-stopped
-
   mailpit:
     image: axllent/mailpit:v1.27
     ports:
@@ -140,8 +127,6 @@ services:
       postgres:
         condition: service_healthy
       redis:
-        condition: service_healthy
-      clickhouse:
         condition: service_healthy
     restart: "no"
 
@@ -185,5 +170,4 @@ volumes:
   config:
   postgres:
   objects:
-  clickhouse:
   redis:

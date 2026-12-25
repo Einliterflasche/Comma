@@ -1503,7 +1503,7 @@ export const commaClientSettingsSchema = z
     showThreadRepliesInMain: z.boolean().default(false),
     // Sends this device's product analytics and error reports (PostHog). Read
     // before analytics starts, so a switched-off app sends nothing at launch.
-    usageAnalyticsEnabled: z.boolean().default(true),
+    usageAnalyticsEnabled: z.boolean().default(false),
     proactivity: proactivitySettingsSchema.default(defaultProactivitySettings),
   })
   .strict();

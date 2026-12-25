@@ -28,7 +28,6 @@ COPY package.json ./
 RUN corepack enable && corepack prepare --activate
 COPY pnpm-lock.yaml pnpm-workspace.yaml .npmrc ./
 COPY patches ./patches
-COPY website/package.json website/package.json
 COPY observability/grafana/package.json observability/grafana/package.json
 COPY systems/station/package.json systems/station/package.json
 COPY --from=web-sources /manifests/clients ./clients
@@ -46,12 +45,12 @@ FROM web-deps AS web-build
 # the optional web-mesh module; keep it scoped to web-build.
 COPY systems/station/scripts/native.ts systems/station/scripts/native.ts
 ARG COMMA_API_BASE_URL=http://localhost:8081
-RUN COMMA_SELFHOST_BUILD=true COMMA_BUILD_FLAVOR=prod COMMA_API_BASE_URL=${COMMA_API_BASE_URL} pnpm --dir clients/apps/web build \
+RUN COMMA_POSTHOG_KEY= COMMA_POSTHOG_HOST= COMMA_SELFHOST_BUILD=true COMMA_BUILD_FLAVOR=prod COMMA_API_BASE_URL=${COMMA_API_BASE_URL} pnpm --dir clients/apps/web build \
     && node -e 'const fs=require("fs");const p="clients/apps/web/dist/index.html";fs.writeFileSync(p,fs.readFileSync(p,"utf8").replace("</body>","<a href=\"/source.tar.gz\" style=\"position:fixed;bottom:4px;right:8px;font-size:11px;z-index:9999\">Source · AGPL-3.0</a></body>"))'
 
 FROM web-deps AS admin-build
 ARG COMMA_API_BASE_URL=http://localhost:8081
-RUN COMMA_SELFHOST_BUILD=true COMMA_BUILD_FLAVOR=prod COMMA_API_BASE_URL=${COMMA_API_BASE_URL} pnpm --dir clients/apps/admin build:prod \
+RUN COMMA_POSTHOG_KEY= COMMA_POSTHOG_HOST= COMMA_SELFHOST_BUILD=true COMMA_BUILD_FLAVOR=prod COMMA_API_BASE_URL=${COMMA_API_BASE_URL} pnpm --dir clients/apps/admin build:prod \
     && node -e 'const fs=require("fs");const p="clients/apps/admin/dist/index.html";fs.writeFileSync(p,fs.readFileSync(p,"utf8").replace("</body>","<a href=\"/source.tar.gz\" style=\"position:fixed;bottom:4px;right:8px;font-size:11px;z-index:9999\">Source · AGPL-3.0</a></body>"))'
 
 FROM docker.io/library/node:24-bookworm-slim AS source-archive
